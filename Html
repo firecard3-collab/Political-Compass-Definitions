@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Political Compass</title>
+
+<style>
+  body {
+    background: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .frame {
+    width: 560px;
+  }
+
+  .compass-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  .compass {
+    position: relative;
+    width: 500px;
+    height: 500px;
+  }
+
+  .compass img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* square outlines */
+  .outline {
+    position: absolute;
+    border: 3px solid #000;
+    pointer-events: none;
+  }
+
+  /* OUTER SQUARE = border of colored area */
+  .extreme {
+    width: 500px;
+    height: 500px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* SECOND SQUARE = traditional ideologies (reduced by ~25%) */
+  .traditional {
+    width: 230px;
+    height: 230px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* INNER SQUARE = moderate */
+  .moderate {
+    width: 105px;
+    height: 105px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .definition {
+    margin-top: 24px;
+    padding: 16px;
+    border: 2px solid #444;
+    background: #f9f9f9;
+    line-height: 1.4;
+    display: none;
+  }
+</style>
+
+<script>
+function handleClick(e) {
+  const box = e.currentTarget.getBoundingClientRect();
+  const x = e.clientX - box.left;
+  const y = e.clientY - box.top;
+
+  const cx = box.width / 2;
+  const cy = box.height / 2;
+
+  const dx = Math.abs(x - cx);
+  const dy = Math.abs(y - cy);
+
+  const isUpper = y < cy;
+  const isLeft = x < cx;
+
+  const d = document.getElementById("definition");
+  d.style.display = "block";
+
+  /* MODERATE (inner square: 105px → half ≈ 52) */
+  if (dx <= 52 && dy <= 52) {
+    if (!isUpper && isLeft)
+      d.innerText =
+        "Moderate: Bottom Left. You are a moderate, but champion individual freedom while also believing that a main purpose of the government is to provide important social services, like healthcare and public education.";
+    else if (isUpper && isLeft)
+      d.innerText =
+        "Moderate: Top Left. You are a moderate, but lean socialist and believe that government regulation should be used to curb certain freedoms, most likely related to capitalism and corporations that you feel are undermining a democratic process.";
+    else if (isUpper && !isLeft)
+      d.innerText =
+        "Moderate: Top Right. You are a moderate, but you lean toward social conservatism and isolationist viewpoints. You likely tend to support the use of some government powers to restrict certain behaviors one might feel are immoral and/or a detriment to the nation.";
+    else
+      d.innerText =
+        "Moderate: Bottom Right. You are a moderate conservative. You are likely not supportive of attempts to ban behaviors like abortion or to restrict corporations, you believe in a less regulated capitalism and champion individual freedoms and free markets over providing social services to the people.";
+    return;
+  }
+
+  /* TRADITIONAL IDEOLOGIES (230px → half ≈ 115) */
+  if (dx <= 115 && dy <= 115) {
+    if (isUpper && isLeft)
+      d.innerText =
+        "Socialist. You believe the government should actively promote the collective good of society. Unlike social democrats, you are more accepting of centralized or authoritative government power if it is necessary to ensure that critical resources and services are provided equitably to all individuals.";
+    else if (isUpper && !isLeft)
+      d.innerText =
+        "Social (Moral) Conservative. You place a strong emphasis on traditional moral or religious values. You believe certain actions—such as abortion—are immoral and support a more authoritative government role in restricting individual freedoms in order to uphold these moral standards.";
+    else if (!isUpper && isLeft)
+      d.innerText =
+        "Social Democrat. You generally believe in individual liberty while also supporting an active role for government in addressing social and economic inequality. You favor higher taxation, particularly on the wealthiest individuals and corporations, to fund healthcare, education, and social programs that serve the broader interests of society.";
+    else
+      d.innerText =
+        "Economic Conservative. Your primary focus is on minimizing government involvement in the economy. You support lower taxes, reduced regulation, and free-market capitalism, believing that economic freedom and competition lead to greater prosperity and efficiency.";
+    return;
+  }
+
+  /* IDEOLOGICAL EXTREMES */
+  if (isUpper && isLeft)
+    d.innerText =
+      "Communist. You believe in a one-party authoritarian state that seeks to eliminate social classes and private ownership of the means of production. This system relies on centralized control and dictatorship as a means to achieve a classless, collective society.";
+  else if (isUpper && !isLeft)
+    d.innerText =
+      "Fascist. You believe in a one-party authoritarian state centered on nationalism and unity under a single, dominant identity. Political participation is limited to a specific group, and individuals are expected to subordinate their personal desires and freedoms to the will and interests of the state.";
+  else if (!isUpper && isLeft)
+    d.innerText =
+      "Anarchist. You believe in minimal or nonexistent centralized government and favor decentralized, small-scale collective governance. You hold the idealistic view that voluntary cooperation and community-based systems will maximize individual liberty while also creating a socialist-style structure that meets the needs of all citizens.";
+  else
+    d.innerText =
+      "Libertarian. You believe in extremely limited government, strong protection of personal liberty, and an unregulated or minimally regulated capitalist economy. Your ideology prioritizes individual freedom, voluntary exchange, and skepticism toward government authority in both economic and social matters.";
+}
+</script>
+
+<div class="frame">
+
+  <div class="compass-wrapper">
+    <div class="compass" onclick="handleClick(event)">
+      <img src="Political Compass Quad.png" alt="Political Compass">
+
+      <!-- outlines -->
+      <div class="outline extreme"></div>
+      <div class="outline traditional"></div>
+      <div class="outline moderate"></div>
+    </div>
+  </div>
+
+  <div id="definition" class="definition"></div>
+
+</div>
+
+</body>
+</html>
